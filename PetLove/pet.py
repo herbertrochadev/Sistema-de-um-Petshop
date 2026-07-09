@@ -4,7 +4,7 @@ class Pet:
         self.especie = especie
         self.raca = raca
         self.idade = idade
-        self.dono = dono
+        self.cpf_dono = dono
 
     def exibirDados(self):
         print("\n=== DADOS DO PET ===")
@@ -12,7 +12,7 @@ class Pet:
         print(f"Especie: {self.especie}")
         print(f"Raça: {self.raca}")
         print(f"Idade: {self.idade}")
-        print(f"Dono: {self.dono}")
+        print(f"CPF do dono: {self.cpf_dono}")
     
     def atualizarNome(self, novo_nome):
         self.nome = novo_nome
@@ -27,4 +27,4 @@ class Pet:
         self.idade = nova_idade
 
     def atualizarDono(self, novo_dono):
-        self.dono = novo_dono
+        self.cpf_dono = novo_dono
