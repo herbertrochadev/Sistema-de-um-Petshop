@@ -1,22 +1,18 @@
 class Agendamento:
-    def __init__(self, pet, servico, data, horario, status):
-        self.pet = pet
-        self.servico = servico
+    def __init__(self, nome_pet, cpf_dono, nome_servico, data, horario, ):
+        self.nome_pet = nome_pet
+        self.cpf_dono = cpf_dono
+        self.nome_servico = nome_servico
         self.data = data
         self.horario = horario
-        self.status = status
 
     def exibirDados(self):
         print("\n=== DADOS DO AGENDAMENTO ===")
-        print(f"Pet: {self.pet}")
-        print(f"Serviço: {self.servico}")
+        print(f"Pet: {self.nome_pet}")
+        print(f"Serviço: {self.nome_servico}")
         print(f"Data: {self.data}")
         print(f"Horário: {self.horario}")
-        print(f"Status: {self.status}")
     
-    def atualizarPet(self, novo_pet):
-        self.pet = novo_pet
-
     def atualizarServico(self, novo_servico):
         self.servico = novo_servico
 
@@ -25,6 +21,3 @@ class Agendamento:
     
     def atualizarHorario(self, novo_horario):
         self.horario = novo_horario
-
-    def atualizarStatus(self, novo_status):
-        self.status = novo_status

@@ -210,7 +210,7 @@ while True:
 
                     if pet.nome == nome_busca:
                         
-                        petshop.pets.remove(produto)
+                        petshop.pets.remove(pet)
                         print("Pet excluido.")
 
                 if not encontrado:
@@ -361,8 +361,8 @@ while True:
                     print("Nenhum serviço cadastrado")
 
                 else:
-                    for produto in petshop.produtos:
-                        produto.exibirDados()
+                    for servico in petshop.servicos:
+                        servico.exibirDados()
 
             elif opcao_servico == "3":
 
@@ -402,20 +402,188 @@ while True:
 
                 encontrado = False
 
-                for produto in petshop.produtos:
+                for servico in petshop.servicos:
 
-                    if produto.nome == nome_busca:
-                        petshop.produtos.remove(produto)
-                        print("Produto excluido.")
+                    if servico.nome == nome_busca:
+                        petshop.servicos.remove(servico)
+                        print("Serviço excluido.")
                         encontrado = True
                         break
 
                     if not encontrado:
                         print("Produto não encontrado.")
 
-            elif opcao_produto == "0":
+            elif opcao_servico == "0":
                 break
 
             else:
                 print("Opção inválida.")
 
+    elif opcao == "5":
+
+        while True:
+
+            print("[yellow]=[/]" * 30)
+            print("       MENU AGENDAMENTOS")
+            print("[yellow]=[/]" * 30)
+            
+            print("1 - Agendar Serviços")
+            print("2 - Listar Agendamentos")
+            print("3 - Atualizar Agendamento")
+            print("4 - Cancelar Agendamento")
+            print("0 - Voltar")
+
+            opcao_agendamento = input("Escolha uma opção: ")
+
+            if opcao_agendamento == "1":
+
+                if len(petshop.clientes) == 0:
+                    print("Nenhum cliente cadastrado.")
+                    continue
+
+                if len(petshop.pets) == 0:
+                    print("Nenhum pet cadastrado.")
+                    continue
+
+                if len(petshop.servicos) == 0:
+                    print("Nenhum serviço cadastrado.")
+                    continue
+
+                cpf_dono = input("CPF do dono: ")
+                nome_pet = input("Nome do pet: ")
+
+                print("\nServiços disponíveis:")
+
+                for servico in petshop.servicos:
+                    print(f"- {servico.nome}")
+
+                nome_servico = input("\n Digite o nome do serviço: ")
+
+                data = input("Data: ")
+                horario = input("Horário: ")
+
+                cliente_existe = False
+
+                for cliente in petshop.clientes:
+
+                    if cliente.cpf == cpf_dono:
+                        cliente_existe = True
+                        break
+
+                    if not cliente_existe:
+                        print("Cliente não encontrado.")
+                        continue
+
+                pet_existe = False
+
+                for pet in petshop.pets:
+
+                    if pet.nome == nome_pet and pet.cpf_dono == cpf_dono:
+                        pet_existe = True
+                        break
+
+                    if not cliente_existe:
+                        print("Pet não encontrado.")
+                        continue
+
+                servico_existe = False
+
+                for servico in petshop.servicos:
+
+                    if servico.nome == nome_servico:
+                        servico_existe = True
+                        break
+
+                    if not servico_existe:
+                        print("Serviço não encontrado.")
+                        continue
+
+                agendamento = Agendamento(
+                    nome_pet,
+                    cpf_dono,
+                    nome_servico,
+                    data,
+                    horario
+                )
+
+                petshop.adicionarAgendamento(agendamento)
+                print("Agendamento realizado com sucesso!")
+
+            elif opcao_agendamento == "2":
+
+                if len(petshop.agendamentos) == 0:
+                    print("Nenhum agendamento cadastrado.")
+
+                else:
+
+                    for agendamento in petshop.agendamentos:
+                        agendamento.exibirDados()
+
+            elif opcao_agendamento == "3":
+
+                cpf_busca = input("CPF do dono: ")
+                nome_pet = input("Nome do pet: ")
+
+                encontrado = False
+
+                for agendamento in petshop.agendamentos:
+
+                    if agendamento.cpf_dono == cpf_busca and agendamento.nome_pet == nome_pet:
+
+                        print("\nAgendamento encontrado")
+                        print("\nServiços disponíveis:")
+
+                        for i, servico in enumerate(petshop.servicos, start=1):
+                            print(f"{i} - {servico.nome}")
+
+                        opcao_servico = int(input("Escolha o novo serviço: "))
+
+                        novo_servico = petshop.servicos[opcao_servico - 1].nome
+
+                        nova_data = input("Nova data: ")
+                        novo_horario = input("Novo horário: ")
+
+                        agendamento.atualizarServico(novo_servico)
+                        agendamento.atualizarData(nova_data)
+                        agendamento.atualizarHorario(novo_horario)
+
+                        print("Agendamento atualizado com sucesso!")
+
+                        encontrado = True
+                        break
+
+                    if not encontrado:
+                        print("Agendamento não encontrado.")
+
+            elif opcao_agendamento == "4":
+
+                cpf_busca = input("CPF do dono: ")
+                nome_pet = input("Nome do pet: ")
+
+                encontrado = False
+
+                for agendamento in petshop.agendamentos:
+
+                     if agendamento.cpf_dono == cpf_busca and agendamento.nome_pet == nome_pet:
+
+                        petshop.agendamentos.remove(agendamento)
+
+                        print("Agendamento cancelado com sucesso!")
+
+                        encontrado = True
+                        break
+
+                if not encontrado:
+                    print("Agendamento não encontrado.")
+
+            elif opcao_agendamento == "0":
+                break
+
+            else:
+                print("Opção inválida.")
+
+    elif opcao == "0":
+        break
+
+    else:
+        print("Opcão inválida.")
