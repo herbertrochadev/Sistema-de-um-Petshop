@@ -20,11 +20,13 @@ COR_VERMELHO = "#c53030"
 COR_CINZA = "#718096"
 
 
-def centralizar_janela(janela, largura, altura):
-    janela.update_idletasks()
-    x = (janela.winfo_screenwidth() // 2) - (largura // 2)
-    y = (janela.winfo_screenheight() // 2) - (altura // 2)
-    janela.geometry(f"{largura}x{altura}+{x}+{y}")
+def maximizar_janela(janela):
+    try:
+        janela.state("zoomed")
+    except tk.TclError:
+        largura = janela.winfo_screenwidth()
+        altura = janela.winfo_screenheight()
+        janela.geometry(f"{largura}x{altura}+0+0")
 
 
 # ============================================================
@@ -34,7 +36,7 @@ def abrir_tela_clientes(janela_pai, ao_fechar):
     janela = tk.Toplevel(janela_pai)
     janela.title("PetLove - Clientes")
     janela.configure(bg=COR_FUNDO)
-    centralizar_janela(janela, 820, 520)
+    maximizar_janela(janela)
 
     id_selecionado = [None]
 
@@ -196,7 +198,7 @@ def abrir_tela_pets(janela_pai, ao_fechar):
     janela = tk.Toplevel(janela_pai)
     janela.title("PetLove - Pets")
     janela.configure(bg=COR_FUNDO)
-    centralizar_janela(janela, 800, 520)
+    maximizar_janela(janela)
 
     id_selecionado = [None]
 
@@ -373,7 +375,7 @@ def abrir_tela_produtos(janela_pai, ao_fechar):
     janela = tk.Toplevel(janela_pai)
     janela.title("PetLove - Produtos")
     janela.configure(bg=COR_FUNDO)
-    centralizar_janela(janela, 800, 520)
+    maximizar_janela(janela)
 
     id_selecionado = [None]
 
@@ -531,7 +533,7 @@ def abrir_tela_servicos(janela_pai, ao_fechar):
     janela = tk.Toplevel(janela_pai)
     janela.title("PetLove - Serviços")
     janela.configure(bg=COR_FUNDO)
-    centralizar_janela(janela, 820, 520)
+    maximizar_janela(janela)
 
     id_selecionado = [None]
 
@@ -688,7 +690,7 @@ def abrir_tela_agendamentos(janela_pai, ao_fechar):
     janela = tk.Toplevel(janela_pai)
     janela.title("PetLove - Agendamentos")
     janela.configure(bg=COR_FUNDO)
-    centralizar_janela(janela, 800, 520)
+    maximizar_janela(janela)
 
     id_selecionado = [None]
     mapa_pets = {}
@@ -851,32 +853,35 @@ def iniciar_sistema():
     root = tk.Tk()
     root.title("PetLove - Sistema de Gerenciamento de Pet Shop")
     root.configure(bg=COR_FUNDO)
-    centralizar_janela(root, 460, 500)
-    root.resizable(False, False)
+    maximizar_janela(root)
 
     # Cabeçalho
-    topo = tk.Frame(root, bg=COR_TOPO, height=80)
+    topo = tk.Frame(root, bg=COR_TOPO, height=110)
     topo.pack(fill="x")
 
     tk.Label(
         topo,
         text="PetLove",
-        font=("Arial", 22, "bold"),
+        font=("Arial", 28, "bold"),
         bg=COR_TOPO,
         fg="white",
-    ).pack(pady=(12, 0))
+    ).pack(pady=(18, 0))
 
     tk.Label(
         topo,
         text="Sistema de Gerenciamento de Pet Shop",
-        font=("Arial", 10),
+        font=("Arial", 12),
         bg=COR_TOPO,
         fg="#e2e8f0",
-    ).pack(pady=(0, 12))
+    ).pack(pady=(0, 18))
+
+    # Área central (fica bem alinhada em tela cheia)
+    area_central = tk.Frame(root, bg=COR_FUNDO)
+    area_central.pack(expand=True)
 
     # Resumo de cadastros no SQLite
-    label_resumo = tk.Label(root, text="", font=("Arial", 10), bg=COR_FUNDO, fg="#2d3748")
-    label_resumo.pack(pady=(12, 8))
+    label_resumo = tk.Label(area_central, text="", font=("Arial", 12), bg=COR_FUNDO, fg="#2d3748")
+    label_resumo.pack(pady=(0, 18))
 
     def atualizar_resumo():
         qtd_clientes = len(banco.listar_clientes())
@@ -899,7 +904,7 @@ def iniciar_sistema():
         )
 
     # Menu de botões
-    frame_menu = tk.Frame(root, bg=COR_FUNDO)
+    frame_menu = tk.Frame(area_central, bg=COR_FUNDO)
     frame_menu.pack(pady=5)
 
     botoes = [
@@ -916,14 +921,14 @@ def iniciar_sistema():
         tk.Button(
             frame_menu,
             text=texto,
-            width=28,
+            width=34,
             height=2,
             bg=cor,
             fg="white",
-            font=("Arial", 10, "bold"),
+            font=("Arial", 11, "bold"),
             cursor="hand2",
             command=comando,
-        ).pack(pady=4)
+        ).pack(pady=6)
 
     atualizar_resumo()
     root.deiconify()
