@@ -1,5 +1,6 @@
 class Servico:
-    def __init__(self, nome, descricao, preco, duracao, categoria):
+    def __init__(self, nome, descricao, preco, duracao, categoria, id=None):
+        self.id = id
         self.nome = nome
         self.descricao = descricao
         self.preco = preco

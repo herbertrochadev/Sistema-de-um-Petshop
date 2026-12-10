@@ -1,5 +1,6 @@
 class Cliente:
-    def __init__ (self, nome, cpf, telefone, email, endereco):
+    def __init__(self, nome, cpf, telefone, email, endereco, id=None):
+        self.id = id
         self.nome = nome
         self.cpf = cpf
         self.telefone = telefone
@@ -7,7 +8,7 @@ class Cliente:
         self.endereco = endereco
 
     def exibirDados(self):
-        print("\n=== DADOS DO ClIENTE ===")
+        print("\n=== DADOS DO CLIENTE ===")
         print(f"Nome: {self.nome}")
         print(f"CPF: {self.cpf}")
         print(f"Telefone: {self.telefone}")

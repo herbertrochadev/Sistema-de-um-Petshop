@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+PetLove/petlove.db
+PetLove/dados/

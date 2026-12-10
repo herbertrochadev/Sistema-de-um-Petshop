@@ -1,5 +1,6 @@
 class Pet:
-    def __init__(self, nome, especie, raca, idade, dono):
+    def __init__(self, nome, especie, raca, idade, dono, id=None):
+        self.id = id
         self.nome = nome
         self.especie = especie
         self.raca = raca
@@ -20,7 +21,7 @@ class Pet:
     def atualizarEspecie(self, nova_especie):
         self.especie = nova_especie
 
-    def atualizareRaca(self, nova_raca):
+    def atualizarRaca(self, nova_raca):
         self.raca = nova_raca
 
     def atualizarIdade(self, nova_idade):
